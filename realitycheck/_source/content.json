@@ -1,0 +1,142 @@
+{
+  "site": {
+    "name": "Reality Check",
+    "description": "Films and field notes from Chase Premone on the systems shaping everyday life.",
+    "publicationUrl": "https://chasepremone.substack.com/",
+    "subscribeUrl": "https://chasepremone.substack.com/subscribe",
+    "subscribeEmbedUrl": null,
+    "about": [
+      "I’m Chase Premone. I make films and write about the questions that follow me home, whether I’m riding a canal boat through Bangkok or trying to understand what it costs to take a DJ on tour.",
+      "I also run KXROS, where I work on brand strategy. My recent Reality Check stories explore the shipping lanes that carry global trade and the design of Singapore’s Changi Airport. I share the research behind those stories in The Dispatch."
+    ],
+    "socials": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@chasepremone"
+      }
+    ],
+    "portrait": {
+      "src": "chase-premone.webp",
+      "width": 640,
+      "height": 640,
+      "alt": "Chase Premone in a green cap against an orange background."
+    }
+  },
+  "featuredStoryId": "changi-waterfall",
+  "stories": [
+    {
+      "id": "changi-waterfall",
+      "format": "film",
+      "title": "Why Singapore’s Iconic Airport Waterfall Is Off‑Center",
+      "teaser": "Why did the designers of the world’s tallest indoor waterfall put it off‑center?",
+      "url": "https://www.youtube.com/watch?v=wlUyZf-wCWQ",
+      "status": "published",
+      "youtubeId": "wlUyZf-wCWQ",
+      "orientation": "portrait",
+      "runtime": "0:17",
+      "location": "Jewel Changi Airport, Singapore",
+      "image": {
+        "src": "changi.webp",
+        "small": "changi-720.webp",
+        "alt": "The Rain Vortex falls through the glass canopy into Jewel Changi’s indoor forest.",
+        "width": 1600,
+        "height": 900,
+        "smallWidth": 720
+      },
+      "shareImage": "changi-share.jpg"
+    },
+    {
+      "id": "invisible-ocean-highways",
+      "format": "film",
+      "title": "The Invisible Highways Crossing Our Oceans",
+      "teaser": "Map the shipping lanes that carry global trade through a handful of narrow chokepoints.",
+      "status": "published",
+      "url": "https://www.youtube.com/watch?v=myzbkyUOGRk",
+      "runtime": "0:49",
+      "image": {
+        "src": "shipping.webp",
+        "alt": "",
+        "width": 720,
+        "height": 405
+      }
+    },
+    {
+      "id": "black-water-rivers",
+      "format": "film",
+      "title": "Why Is This Amazon River Black?",
+      "teaser": "See what happens when the dark Rio Negro runs into the muddy Solimões.",
+      "status": "published",
+      "url": "https://www.youtube.com/watch?v=lVxV0qQhtlM",
+      "image": {
+        "src": "amazon.webp",
+        "alt": "",
+        "width": 720,
+        "height": 405
+      }
+    },
+    {
+      "id": "bangkok-hits-different",
+      "format": "film",
+      "title": "Bangkok Hits Different",
+      "teaser": "A street-level glimpse of Bangkok in fifteen seconds.",
+      "status": "published",
+      "url": "https://www.youtube.com/watch?v=PS824jOmWfc",
+      "runtime": "0:15",
+      "image": {
+        "src": "bangkok.webp",
+        "alt": "",
+        "width": 720,
+        "height": 405
+      }
+    },
+    {
+      "id": "missing-dataset",
+      "format": "article",
+      "title": "The Missing Dataset in the AI Age",
+      "teaser": "What gets lost when we leave our inner lives out of the record we hand to AI?",
+      "status": "published",
+      "url": "https://chasepremone.substack.com/p/the-missing-dataset-in-the-ai-age"
+    },
+    {
+      "id": "human-threshold",
+      "format": "article",
+      "title": "The Human+ Threshold",
+      "teaser": "An opening note on why the publication exists and the questions it sets out to explore.",
+      "status": "published",
+      "url": "https://chasepremone.substack.com/p/the-human-threshold"
+    }
+  ],
+  "products": [
+    {
+      "anchor": "workbook",
+      "title": "Five-Act Storytelling Workbook",
+      "coverTitle": [
+        "Five-Act",
+        "Storytelling",
+        "Workbook"
+      ],
+      "format": "Digital workbook",
+      "status": "In development",
+      "description": "Turn one question you can’t stop thinking about into a five-act plan for a film.",
+      "audience": "For independent creators planning their first long-form documentary or exploration.",
+      "details": [
+        "Plan the arc across five acts.",
+        "Break each act into questions the viewer needs answered.",
+        "Match each answer to evidence and a scene you can film."
+      ],
+      "exercise": {
+        "title": "Plan one scene.",
+        "prompts": [
+          "What question does the viewer bring into the scene?",
+          "What answer can you show?",
+          "Name one piece of evidence.",
+          "What shot makes the answer visible?",
+          "What’s the next question this discovery raises?"
+        ]
+      },
+      "updatesUrl": "https://chasepremone.substack.com/subscribe",
+      "shareImage": "workbook-share.jpg",
+      "shareImageAlt": "The orange Five-Act Storytelling Workbook cover next to its title and introduction."
+    }
+  ]
+}
