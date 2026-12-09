@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reality Check × Studio of One | Chase Premone</title>
+  <meta name="description" content="Films and field notes about the systems shaping everyday life, and how Chase Premone makes them through Studio of One." />
+
+  <link rel="canonical" href="https://kxros.io/realitycheck2/" />
+  <link rel="icon" href="./assets/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reality Check × Studio of One" />
+  <meta property="og:description" content="Films, field notes and independent production by Chase Premone." />
+  <meta property="og:url" content="https://kxros.io/realitycheck2/" />
+  <meta property="og:image" content="https://kxros.io/realitycheck2/assets/changi-share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="stylesheet" href="./site.css" />
+  <script src="./assets/three-r128.min.js" defer></script>
+  <script src="./content.js" defer></script>
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <p style="position: relative; z-index: 2000; padding: 1.25rem; background: #111;">
+      Visit <a href="https://www.youtube.com/@chasepremone">Reality Check on YouTube</a>,
+      <a href="https://chasepremone.substack.com/">the Substack</a>, or <a href="/realitycheck/">the original Reality Check site</a>.
+    </p>
+  </noscript>
+  <!-- Subtle Tactile Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       GLOBAL PERSISTENT NAVIGATION
+       ======================================================================== -->
+  <header class="global-nav nav-dark" id="globalNav" role="banner">
+    <button class="nav-wordmark" onclick="navigateTo('home')" aria-label="Reality Check Home">
+      <span class="nav-wordmark-dot"></span>
+      <span id="navBrandText">REALITY CHECK</span>
+    </button>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button class="nav-link active" data-route="home" onclick="navigateTo('home')">Explore</button>
+      <button class="nav-link" data-route="films" onclick="navigateTo('films')">Films</button>
+      <button class="nav-link" data-route="journal" onclick="navigateTo('journal')">Journal</button>
+      <button class="nav-link" data-route="studio" onclick="navigateTo('studio')">Studio of One</button>
+      <button class="nav-link" data-route="about" onclick="navigateTo('about')">About</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-subscribe-btn" onclick="scrollToNewsletter()">Subscribe</button>
+      <button class="menu-toggle" id="menuToggleBtn" onclick="toggleEditorialMenu()" aria-expanded="false" aria-controls="editorialMenu" aria-label="Open menu">
+        <span id="menuToggleLabel">Menu</span>
+        <span class="menu-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FULLSCREEN EDITORIAL MENU
+       ======================================================================== -->
+  <aside class="editorial-menu" id="editorialMenu" aria-hidden="true" inert>
+    <div class="container editorial-menu-grid">
+      <div>
+        <div class="menu-primary-list">
+          <button class="menu-big-link" onclick="navigateFromMenu('home')">Explore</button>
+          <button class="menu-big-link" onclick="navigateFromMenu('films')">Films</button>
+          <button class="menu-big-link" onclick="navigateFromMenu('journal')">Journal</button>
+          <button class="menu-big-link" onclick="navigateFromMenu('studio')">Studio of One</button>
+          <button class="menu-big-link" onclick="navigateFromMenu('about')">About</button>
+        </div>
+      </div>
+
+      <div class="menu-featured-panel">
+        <div>
+          <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.75rem;">Featured Screening</div>
+          <h3 class="display-md" style="margin-bottom: 0.75rem;">Why Singapore’s Iconic Airport Waterfall Is Off‑Center</h3>
+          <p style="color: var(--rc-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+            Why did the designers of the world’s tallest indoor waterfall put it off‑center?
+          </p>
+          <button class="btn btn-outline" onclick="toggleEditorialMenu(); openFilmModal('changi-waterfall');">Watch the short →</button>
+        </div>
+
+        <div style="padding-top: 1.75rem; border-top: 1px solid var(--rc-border-dark);">
+          <div class="meta-label" style="margin-bottom: 0.6rem;">Flagship Publication</div>
+          <div style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.4rem;">Studio of One — Vol. 01: Beyond the Prompt</div>
+          <p style="color: var(--rc-muted); font-size: 0.88rem; margin-bottom: 1rem;">AI-native field guide to creative direction and independent production.</p>
+          <button class="meta-label" style="color: var(--rc-orange); text-decoration: underline;" onclick="navigateFromMenu('studio')">Enter Studio of One →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container menu-footer">
+      <div style="display: flex; gap: 1.75rem; flex-wrap: wrap;" class="meta-label">
+        <a href="https://www.youtube.com/@chasepremone">YouTube ↗</a>
+        <a href="https://chasepremone.substack.com/">Substack ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       VIEW 01: HOMEPAGE (/)
+       ======================================================================== -->
+  <main id="view-home" class="page-view active">
+    <!-- SECTION A: CINEMATIC OPENING -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-canvas-wrap" id="heroCanvasHost"></div>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-top-meta">
+        <span>Independent documentary &amp; field notes</span>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="display-monumental">
+          QUESTION<br />
+          YOUR<br />
+          REALITY.
+        </h1>
+
+        <div class="hero-subrow">
+          <p class="hero-copy">
+            Exploring the systems, ideas and invisible forces shaping the world around us.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary magnetic" onclick="document.getElementById('explorationsSection').scrollIntoView({behavior:'smooth'})">
+              Explore Reality Check
+            </button>
+            <button class="btn btn-outline magnetic" onclick="navigateTo('studio')">
+              Enter Studio of One →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-meta">
+        <div class="scroll-indicator">
+          <span>Scroll to explore</span>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: LATEST EXPLORATIONS -->
+    <section class="section-pad" id="explorationsSection">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.9rem;">Documentary Dispatches</div>
+            <h2 class="display-xl" style="max-width: 15ch;">THE WORLD IS MORE INTERESTING THAN YOU THINK.</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;">
+            <p style="max-width: 340px; color: var(--rc-muted); font-size: 0.95rem;">
+              Short films and documentaries about the systems behind everyday life.
+            </p>
+            <button class="meta-label" style="color: var(--rc-ivory); border-bottom: 1px solid var(--rc-orange); padding-bottom: 4px;" onclick="navigateTo('films')">
+              View all films →
+            </button>
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Masonry Grid populated via JS -->
+        <div class="masonry-grid" id="homeFilmsGrid"></div>
+        <section class="film-concepts" aria-labelledby="home-concepts-title">
+          <h2 class="display-lg concept-heading" id="home-concepts-title">Film concepts</h2>
+          <div class="masonry-grid" id="homeFilmConcepts"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SECTION C: EXPLORE BY DOMAIN -->
+    <section class="section-pad" style="border-top: 1px solid var(--rc-border-dark);">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.9rem;">Story topics</div>
+            <h2 class="display-xl">EXPLORE BY DOMAIN.</h2>
+          </div>
+          <div class="meta-label">Select a topic to explore it</div>
+        </div>
+
+        <div class="domain-grid">
+          <div class="domain-list" id="domainList"></div>
+
+          <div class="domain-stage reveal">
+            <div class="domain-canvas-box">
+              <canvas id="domainVisualCanvas"></canvas>
+            </div>
+            <div class="domain-stage-info">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="meta-label" id="domainStageCode" style="color: var(--rc-orange);">DOMAIN 01</span>
+                <span class="meta-label" id="domainStageCoord">GEOSPATIAL INDEX</span>
+              </div>
+              <h3 class="display-md" id="domainStageTitle">Earth &amp; Geography</h3>
+              <p id="domainStageDesc" style="color: var(--rc-muted); font-size: 0.95rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: THE REALITY CHECK PHILOSOPHY -->
+    <section class="philosophy-section" id="philosophySection">
+      <div class="philosophy-canvas-bg">
+        <canvas id="philosophyCanvas"></canvas>
+      </div>
+      <div class="container philosophy-content reveal">
+        <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 1.5rem;">03 / Systems Manifesto</div>
+        <h2 class="display-monumental" style="font-size: clamp(2.8rem, 8.8vw, 8.6rem);">
+          EVERYTHING<br />IS CONNECTED.
+        </h2>
+        <p class="philosophy-lead">
+          The world is not a collection of isolated subjects. It is an interconnected system of geography, technology, economics, culture and human behavior.
+        </p>
+        <p class="philosophy-lead" style="margin-top: 1.25rem; color: var(--rc-ivory); font-weight: 400;">
+          Reality Check exists to make those connections visible.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION E: SIGNATURE TRANSITION INTO STUDIO OF ONE -->
+    <section class="studio-transition-section" id="studioTransitionSection" data-nav-theme="light">
+      <div class="container">
+        <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 1.5rem;">04 / Crossing the Threshold — Creative Intelligence</div>
+        <h2 class="display-xl reveal" style="max-width: 16ch; color: var(--so-carbon);">
+          WHAT IF ONE PERSON COULD CREATE LIKE AN ENTIRE STUDIO?
+        </h2>
+
+        <div class="studio-transition-grid reveal">
+          <div>
+            <div class="meta-label" style="color: var(--so-muted); margin-bottom: 0.75rem;">Introducing</div>
+            <div class="display-lg" style="color: var(--so-carbon); margin-bottom: 1.25rem;">STUDIO OF ONE</div>
+            <p style="font-size: 1.15rem; line-height: 1.65; color: #363532; max-width: 56ch;">
+              The creative intelligence, production systems, and practical methodologies behind Reality Check. Designed as a publishing house and research lab for independent directors, visual thinkers, and builders.
+            </p>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem;">
+            <p style="font-size: 0.92rem; color: var(--so-muted);">
+              From 3D geographic visualization and AI-assisted art direction to documentary story architecture — learn the exact stack powering modern independent media.
+            </p>
+            <button class="btn btn-dark magnetic" onclick="navigateTo('studio')">
+              Discover Studio of One →
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-pillars reveal">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.6rem;">I. Methodology</div>
+            <h3 class="display-md" style="font-size: 1.35rem; margin-bottom: 0.5rem;">Directing Intelligence</h3>
+            <p style="font-size: 0.92rem; color: var(--so-muted);">Systems for orchestrating AI, 3D pipelines, and editorial taste without losing human authorship.</p>
+          </div>
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.6rem;">II. Publications</div>
+            <h3 class="display-md" style="font-size: 1.35rem; margin-bottom: 0.5rem;">Field Guides &amp; Playbooks</h3>
+            <p style="font-size: 0.92rem; color: var(--so-muted);">Tactile digital monographs beginning with Vol. 01: Beyond the Prompt.</p>
+          </div>
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.6rem;">III. Creative Stack</div>
+            <h3 class="display-md" style="font-size: 1.35rem; margin-bottom: 0.5rem;">Live Production Systems</h3>
+            <p style="font-size: 0.92rem; color: var(--so-muted);">Three.js, Unreal, Blender, Fusion, and code-driven motion pipelines unified for solo creators.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-section" id="homeNewsletterHost"></section>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 02: STUDIO OF ONE FLAGSHIP EXPERIENCE (/studio)
+       ======================================================================== -->
+  <main id="view-studio" class="page-view">
+    <!-- STUDIO HERO -->
+    <section class="studio-hero">
+      <div class="container">
+        <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 1.5rem;">
+          STUDIO OF ONE — DESIGN PUBLISHING HOUSE &amp; CREATIVE RESEARCH LAB
+        </div>
+
+        <div class="studio-hero-grid">
+          <div>
+            <h1 class="display-monumental" style="font-size: clamp(3.4rem, 9.2vw, 9.2rem); color: var(--so-carbon);">
+              STUDIO<br />OF ONE.
+            </h1>
+            <p style="font-size: clamp(1.15rem, 1.8vw, 1.55rem); margin-top: 1.75rem; max-width: 34ch; color: #2D2C29; line-height: 1.4;">
+              The capabilities of a studio. The independence of an individual.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem;">
+              <button class="btn btn-dark" onclick="document.getElementById('flagshipBookSection').scrollIntoView({behavior:'smooth'})">
+                Explore Vol. 01: Beyond the Prompt
+              </button>
+              <button class="btn btn-outline" onclick="document.getElementById('creativeStackSection').scrollIntoView({behavior:'smooth'})">
+                Launch Creative Stack ↓
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Floating Editorial & Architectural Composition -->
+          <div>
+            <div class="studio-3d-stage" id="studioHero3DHost">
+              <div id="studioOrbitHint" style="position: absolute; bottom: 1rem; left: 1rem; z-index: 5; pointer-events: none;" class="meta-label">
+                INTERACTIVE 3D COMPOSITION — DRAG TO ORBIT
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP PRODUCT: VOL. 01 — BEYOND THE PROMPT -->
+    <section class="section-pad" id="flagshipBookSection">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.75rem;">STUDIO OF ONE — VOL. 01</div>
+            <h2 class="display-xl">BEYOND THE PROMPT.</h2>
+          </div>
+          <div style="max-width: 440px;">
+            <p style="font-size: 1rem; color: #363532;">
+              An AI-native field guide to creative direction, visual storytelling and independent video production.
+            </p>
+          </div>
+        </div>
+
+        <div class="book-showcase-grid">
+          <!-- Left: 3D Book Object + Editorial Spread Viewer -->
+          <div>
+            <div class="book-stage" id="bookStage3D">
+              <button class="book-3d" id="book3DObject" aria-label="Read the Beyond the Prompt sample" onclick="openBookPreviewModal()">
+                <div class="book-spine">STUDIO OF ONE — VOL. 01 — BEYOND THE PROMPT</div>
+                <div class="book-pages"></div>
+                <div class="book-face book-front">
+                  <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; color: #9C9A94;">
+                    <span>VOL. 01</span>
+                    <span style="color: var(--rc-orange);">EDITION 2026</span>
+                  </div>
+
+                  <div>
+                    <div style="width: 36px; height: 2px; background: var(--rc-orange); margin-bottom: 1.15rem;"></div>
+                    <div style="font-family: var(--font-display); font-size: 2.05rem; line-height: 0.96; font-weight: 600; letter-spacing: -0.04em; text-transform: uppercase;">
+                      BEYOND<br />THE<br />PROMPT
+                    </div>
+                    <div style="margin-top: 0.9rem; font-size: 0.74rem; color: #B9BDC2; line-height: 1.45;">
+                      Creative Direction, Visual Systems &amp; Independent Production
+                    </div>
+                  </div>
+
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 0.85rem; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.1em; color: #9C9A94;">
+                    <span>STUDIO OF ONE</span>
+                    <span>CHASE PREMONE</span>
+                  </div>
+                </div>
+              </button>
+              <div class="meta-label" style="margin-top: 2rem;">Select the cover to read a sample</div>
+            </div>
+
+            <!-- Interactive Editorial Page Previews -->
+            <div class="spread-viewer">
+              <div class="spread-tabs" id="spreadTabs">
+                <button class="spread-tab active" onclick="selectBookSpread(0, this)">01 / Direction</button>
+                <button class="spread-tab" onclick="selectBookSpread(1, this)">02 / Visual Recipes</button>
+                <button class="spread-tab" onclick="selectBookSpread(2, this)">03 / Production Pipeline</button>
+                <button class="spread-tab" onclick="selectBookSpread(3, this)">04 / Airport Case Study</button>
+              </div>
+              <div class="spread-body" id="spreadContentHost"></div>
+            </div>
+          </div>
+
+          <!-- Right: Positioning, Breakdown, Interactive TOC & CTAs -->
+          <div>
+            <div class="meta-label" style="margin-bottom: 0.75rem;">Core Positioning</div>
+            <p class="display-md" style="font-size: clamp(1.3rem, 2vw, 1.75rem); margin-bottom: 1.5rem;">
+              A field guide to choosing and directing the tools that serve each shot.
+            </p>
+            <p style="color: var(--so-muted); margin-bottom: 2rem;">
+              Production workflows, visual recipes and an illustrative airport case study, with examples that move from script to storyboard to edit.
+            </p>
+
+            <!-- Specification Strip -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--so-border-light); border-bottom: 1px solid var(--so-border-light); margin-bottom: 2rem;">
+              <div>
+                <div class="meta-label">Format</div>
+                <div style="font-family: var(--font-display); font-weight: 500; margin-top: 0.25rem;">Interactive + PDF</div>
+              </div>
+              <div>
+                <div class="meta-label">Length</div>
+                <div style="font-family: var(--font-display); font-weight: 500; margin-top: 0.25rem;">19 chapters / 95 pages</div>
+              </div>
+              <div>
+                <div class="meta-label">Edition</div>
+                <div style="font-family: var(--font-display); font-weight: 500; margin-top: 0.25rem;">First-edition preview</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.75rem;">
+              <a class="btn btn-accent" href="https://chasepremone.substack.com/subscribe">Get studio updates ↗</a>
+              <button class="btn btn-outline" onclick="openBookPreviewModal()">Read the sample</button>
+            </div>
+
+            <!-- Interactive Table of Contents -->
+            <div class="meta-label" style="margin-bottom: 0.75rem;">Interactive Table of Contents</div>
+            <div id="bookTocHost"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CREATIVE TECHNOLOGY PLAYGROUND -->
+    <section class="section-pad playground-section" id="creativeStackSection" data-nav-theme="dark">
+      <div class="container">
+        <div class="section-header-row" style="border-bottom-color: var(--rc-border-dark);">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.75rem;">Interactive production studies</div>
+            <h2 class="display-xl" style="color: var(--rc-ivory);">THE NEW CREATIVE STACK.</h2>
+          </div>
+          <p style="max-width: 420px; color: var(--rc-muted); font-size: 0.95rem;">
+            Explore browser-based studies in 3D, compositing, lighting and production workflows.
+          </p>
+        </div>
+
+        <div class="playground-shell">
+          <div class="playground-sidebar" id="creativeStackTabs"></div>
+
+          <div class="playground-viewport">
+            <div class="playground-canvas-host playground-visual" id="playgroundCanvasHost"></div>
+            <div class="playground-hud">
+              <div>
+                <span class="meta-label" id="playgroundHudLabel" style="color: var(--rc-orange);">THREE.JS // GEOSPATIAL</span>
+                <div id="playgroundHudDesc" style="font-size: 0.85rem; color: rgba(241,239,233,0.78); margin-top: 0.2rem;"></div>
+              </div>
+              <div class="playground-controls" id="playgroundControls"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT ECOSYSTEM -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.75rem;">Publishing Roadmap &amp; Catalog</div>
+            <h2 class="display-xl">THE ECOSYSTEM.</h2>
+          </div>
+          <p style="max-width: 420px; color: var(--so-muted); font-size: 0.95rem;">
+            An expandable collection of monographs, visual systems, and production toolkits built for independent creative direction.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid" id="ecosystemGrid"></div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="studioNewsletterHost"></section>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 03: FILMS ARCHIVE (/films)
+       ======================================================================== -->
+  <main id="view-films" class="page-view">
+    <section class="section-pad" style="padding-top: calc(var(--nav-height) + 4.5rem);">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.85rem;">Reality Check Screening Room</div>
+            <h1 class="display-monumental" style="font-size: clamp(3rem, 8.5vw, 8rem);">FILMS.</h1>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;" id="filmsFilterBar" class="archive-filter" aria-label="Filter films"></div>
+        </div>
+
+        <div class="masonry-grid" id="filmsArchiveGrid"></div>
+        <section class="film-concepts" id="archiveConceptSection" aria-labelledby="archive-concepts-title">
+          <h2 class="display-lg concept-heading" id="archive-concepts-title">Film concepts</h2>
+          <div class="masonry-grid" id="archiveFilmConcepts"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 04: REALITY CHECK JOURNAL (/journal)
+       ======================================================================== -->
+  <main id="view-journal" class="page-view">
+    <section class="section-pad" style="padding-top: calc(var(--nav-height) + 4.5rem);">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.85rem;">Essays, Field Notes &amp; Systems Research</div>
+            <h1 class="display-monumental" style="font-size: clamp(3rem, 8.5vw, 8rem);">JOURNAL.</h1>
+          </div>
+          <p style="max-width: 400px; color: var(--rc-muted);">
+            Published essays and ideas for future field notes.
+          </p>
+        </div>
+
+        <div id="journalListHost"></div>
+        <a class="btn btn-outline section-link" href="https://chasepremone.substack.com/">Visit the Substack archive ↗</a>
+        <section class="film-concepts" aria-labelledby="journal-concepts-title">
+          <h2 class="display-lg concept-heading" id="journal-concepts-title">Essay concepts</h2>
+          <div class="journal-concepts" id="journalConcepts"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 06: FOUNDER / ABOUT (/about)
+       ======================================================================== -->
+  <main id="view-about" class="page-view">
+    <section class="section-pad" style="padding-top: calc(var(--nav-height) + 4.5rem);">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.85rem;">Founder &amp; Creative Director</div>
+            <h1 class="display-monumental" style="font-size: clamp(2.8rem, 8vw, 7.6rem);">CHASE<br />PREMONE.</h1>
+          </div>
+          <div style="max-width: 420px;">
+            <p style="font-size: 1.05rem; color: rgba(241,239,233,0.82);">
+              Independent filmmaker and writer behind Reality Check and Studio of One.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start;" class="founder-layout">
+          <div>
+            <figure style="margin: 0; border: 1px solid var(--rc-border-dark);">
+              <img class="founder-portrait" src="./assets/chase-premone.webp" width="640" height="640" alt="Chase Premone in a green cap against an orange background." loading="lazy" />
+              <figcaption class="meta-label" style="padding: 1rem 1.25rem;">Chase Premone</figcaption>
+            </figure>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+              <div style="border: 1px solid var(--rc-border-dark); padding: 1.25rem; background: #101010;">
+                <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.4rem;">MEDIA</div>
+                <div style="font-family: var(--font-display); font-size: 1.15rem;">Reality Check</div>
+                <p style="font-size: 0.85rem; color: var(--rc-muted); margin-top: 0.35rem;">Documentary investigations into global systems and geography.</p>
+              </div>
+              <div style="border: 1px solid var(--rc-border-dark); padding: 1.25rem; background: #101010;">
+                <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.4rem;">EDUCATION &amp; LAB</div>
+                <div style="font-family: var(--font-display); font-size: 1.15rem;">Studio of One</div>
+                <p style="font-size: 0.85rem; color: var(--rc-muted); margin-top: 0.35rem;">AI-native creative direction, publications, and production stacks.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Philosophy & Ecosystem Bridge -->
+          <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <div>
+              <div class="meta-label" style="color: var(--rc-orange); margin-bottom: 0.75rem;">About my work</div>
+              <h2 class="display-lg" style="margin-bottom: 1.25rem;">
+                I make films about how the world works.
+              </h2>
+              <p style="color: rgba(241,239,233,0.8); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">
+                I’m Chase Premone. I make films and write about the questions that follow me home, whether I’m riding a canal boat through Bangkok or trying to understand what it costs to take a DJ on tour.
+              </p>
+              <p style="color: rgba(241,239,233,0.8); font-size: 1.05rem; line-height: 1.75;">
+                I also run KXROS, where I work on brand strategy. My recent Reality Check stories explore the shipping lanes that carry global trade and the design of Singapore’s Changi Airport. I share the research behind those stories in The Dispatch. Studio of One is where I share how I make the work, from research and field shooting to editing and 3D.
+              </p>
+            </div>
+
+            <div style="border-top: 1px solid var(--rc-border-dark); padding-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div>
+                <div class="meta-label" style="margin-bottom: 0.5rem;">Field Disciplines</div>
+                <ul style="list-style: none; color: var(--rc-muted); font-size: 0.92rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                  <li>— Documentary Direction &amp; Cinematography</li>
+                  <li>— Geospatial &amp; Systems Research</li>
+                  <li>— Procedural 3D &amp; Motion Architecture</li>
+                  <li>— AI-Native Production Pipelines</li>
+                </ul>
+              </div>
+              <div>
+                <div class="meta-label" style="margin-bottom: 0.5rem;">Follow my work</div>
+                <p style="color: var(--rc-muted); font-size: 0.92rem; line-height: 1.6;">
+                  <a href="https://www.youtube.com/@chasepremone">YouTube ↗</a><br />
+                  <a href="https://chasepremone.substack.com/">Substack ↗</a><br />
+                  <a href="https://kxros.io/">KXROS ↗</a>
+                </p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; padding-top: 1rem;">
+              <button class="btn btn-primary" onclick="navigateTo('films')">Watch Reality Check</button>
+              <button class="btn btn-outline" onclick="navigateTo('studio')">Explore Studio of One →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       GLOBAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-wordmark" style="margin-bottom: 1rem;">
+            <span class="nav-wordmark-dot"></span>
+            <span>REALITY CHECK × STUDIO OF ONE</span>
+          </div>
+          <p style="color: var(--muted); font-size: 0.92rem; max-width: 38ch;">
+            Reality Check explores the world. Studio of One expands what an individual can create.
+          </p>
+        </div>
+
+        <div>
+          <div class="meta-label">Reality Check</div>
+          <div class="footer-links">
+            <button onclick="navigateTo('home')">Explore</button>
+            <button onclick="navigateTo('films')">Documentary Films</button>
+            <button onclick="navigateTo('journal')">Editorial Journal</button>
+            <button onclick="navigateTo('about')">Founder Profile</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="meta-label">Studio of One</div>
+          <div class="footer-links">
+            <button onclick="navigateTo('studio')">Studio Flagship</button>
+            <button onclick="navigateTo('studio'); setTimeout(()=>document.getElementById('flagshipBookSection').scrollIntoView({behavior:'smooth'}),120);">Vol. 01: Beyond the Prompt</button>
+            <button onclick="navigateTo('studio'); setTimeout(()=>document.getElementById('creativeStackSection').scrollIntoView({behavior:'smooth'}),120);">The New Creative Stack</button>
+            <button onclick="openBookPreviewModal()">Read the sample</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="meta-label">Elsewhere</div>
+          <div class="footer-links">
+            <a href="https://www.youtube.com/@chasepremone">YouTube ↗</a>
+            <a href="https://chasepremone.substack.com/">Substack ↗</a>
+            <a href="https://chasepremone.substack.com/subscribe">Subscribe ↗</a>
+            <a href="/realitycheck/">Original Reality Check site ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 2rem;" class="meta-label">
+        <span>© 2026 Chase Premone</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       GLOBAL MODAL SYSTEM (Screening Room / Book Preview / Concept Previews)
+       ======================================================================== -->
+  <dialog class="modal-backdrop" id="globalModal" aria-labelledby="modalTitle">
+    <div class="modal-dialog" id="globalModalContent">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">Close [ESC]</button>
+      <div id="globalModalBody"></div>
+    </div>
+  </dialog>
+</body>
+</html>
