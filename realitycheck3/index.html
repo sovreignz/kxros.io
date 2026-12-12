@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Reality Check — Films &amp; Field Notes by Chase Premone</title>
+    <meta
+      name="description"
+      content="Independent films and field notes by Chase Premone on the hidden systems behind the places we know."
+    />
+    <link rel="canonical" href="https://kxros.io/realitycheck3/" />
+    <meta property="og:url" content="https://kxros.io/realitycheck3/" />
+    <meta name="theme-color" content="#060709" />
+    <meta property="og:title" content="Reality Check — Chase Premone" />
+    <meta
+      property="og:description"
+      content="Independent documentary films, the journal and Studio of One."
+    />
+    <meta property="og:image" content="https://kxros.io/realitycheck3/assets/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/Archivo-Bold.ttf" as="font" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="content.js"></script>
+    <script defer src="orbit.js"></script>
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#films">Skip to films</a>
+    <header>
+      <a class="brand" href="#home"><img src="assets/mark.svg" alt="" />REALITY CHECK</a>
+      <nav aria-label="Main">
+        <a href="#home" aria-current="page">Explore</a><a href="#films">Films</a
+        ><a href="#journal">Journal</a><a href="#studio">Studio of One</a><a href="#about">About</a>
+      </nav>
+      <div class="tools">
+        <button class="icon" aria-label="Search" data-search><i data-i="search"></i></button>
+        <a
+          class="pill sub"
+          href="https://chasepremone.substack.com/subscribe"
+          target="_blank"
+          rel="noopener"
+          >Subscribe <i data-i="external"></i
+        ></a>
+        <button id="menu" class="icon" aria-label="Open menu" aria-expanded="false">
+          <i data-i="menu"></i>
+        </button>
+      </div>
+    </header>
+    <noscript
+      >Find Reality Check on <a href="https://www.youtube.com/@chasepremone">YouTube</a> and
+      <a href="https://chasepremone.substack.com/">Substack</a>.</noscript
+    >
+    <main>
+      <section id="home" aria-label="Explore">
+        <div id="sky" aria-hidden="true">
+          <canvas id="stars"></canvas>
+          <div id="sphere"><canvas id="earth"></canvas><canvas id="routes"></canvas></div>
+        </div>
+        <div id="shadow"></div>
+        <div id="hero">
+          <div class="copy">
+            <div class="eyebrow"><span class="signal"></span>Independent documentary series</div>
+            <h1 aria-label="Question your reality.">
+              Question<br />your<br />re<b>a</b>lit<b>y</b><span>.</span>
+            </h1>
+            <p>
+              Films and field notes on the hidden systems<br class="wide" />
+              shaping our world.
+            </p>
+            <div class="actions">
+              <button class="pill primary" id="watch"><i data-i="play"></i>Watch film</button
+              ><a class="pill outline" href="#films">Explore films<i data-i="down"></i></a>
+            </div>
+          </div>
+        </div>
+        <button id="beacon" aria-label="Play featured film">
+          <span class="target"></span><span class="leader"></span
+          ><span class="caption"><b id="city"></b><small id="coords"></small></span>
+        </button>
+        <div id="ambience">
+          <button id="sound" aria-pressed="false">
+            <span aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><small>Sound off</small>
+          </button>
+        </div>
+        <div class="deck">
+          <button id="feature">
+            <span class="still"><img src="assets/changi-720.webp" alt="" /><i data-i="play"></i></span
+            ><span aria-live="polite"><span class="eyebrow">Featured film</span><strong></strong></span>
+          </button>
+          <div class="steps">
+            <span id="number">01</span>
+            <div class="meter"></div>
+            <span>04</span>
+          </div>
+          <div class="arrows">
+            <button class="icon circle" aria-label="Previous film" data-dir="-1">
+              <i data-i="left"></i></button
+            ><button class="icon circle" aria-label="Next film" data-dir="1">
+              <i data-i="right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="films" class="page">
+        <div class="head">
+          <div>
+            <div class="eyebrow">01 &nbsp;/&nbsp; Screening room</div>
+            <h2>Films<span>.</span></h2>
+          </div>
+          <div class="filters" aria-label="Film categories"></div>
+        </div>
+        <div class="grid" id="released"></div>
+        <details class="concepts">
+          <summary>Film concepts <small></small><i data-i="plus"></i></summary>
+          <div class="grid ideas"></div>
+        </details>
+      </section>
+      <section id="journal" class="page">
+        <div class="head">
+          <div>
+            <div class="eyebrow">02 &nbsp;/&nbsp; Essays &amp; field notes</div>
+            <h2>Journal<span>.</span></h2>
+          </div>
+          <a href="https://chasepremone.substack.com/" class="pill outline" target="_blank" rel="noopener"
+            >Substack archive<i data-i="external"></i
+          ></a>
+        </div>
+        <div id="essays"></div>
+        <details class="concepts">
+          <summary>Essay concepts <small></small><i data-i="plus"></i></summary>
+          <div class="grid ideas"></div>
+        </details>
+      </section>
+      <section class="page" id="studio">
+        <div class="studioGrid">
+          <div>
+            <div class="eyebrow">03 &nbsp;/&nbsp; Behind the camera</div>
+            <h2>Studio of One<span>.</span></h2>
+            <p>
+              How I take a question from research to a finished film. Step inside my editing process, try
+              the tools, or open the first field guide.
+            </p>
+            <div class="actions">
+              <button class="pill ink" data-book>Preview guide<i data-i="book"></i></button
+              ><button class="pill outline" data-lab>Creative tools<i data-i="plus"></i></button>
+            </div>
+          </div>
+          <button class="bookstage" data-book aria-label="Preview Beyond the Prompt">
+            <span class="book"
+              ><small>STUDIO OF ONE &nbsp; / &nbsp; VOL. 01</small
+              ><b>Beyond<br />the Prompt<span>.</span></b
+              ><span class="bookArt"></span><small>CHASE PREMONE</small></span
+            >
+          </button>
+        </div>
+        <details class="concepts">
+          <summary>Studio library <small>01 – 08</small><i data-i="plus"></i></summary>
+          <div id="library"></div>
+        </details>
+      </section>
+      <section class="page" id="about">
+        <img src="assets/chase-premone.webp" alt="Chase Premone" loading="lazy" />
+        <div>
+          <div class="eyebrow">04 &nbsp;/&nbsp; About the filmmaker</div>
+          <h2>Chase Premone<span>.</span></h2>
+          <p>
+            I make films and write about the questions that follow me home, whether I’m riding a canal
+            boat through Bangkok or trying to understand what it costs to take a DJ on tour.
+          </p>
+          <p>
+            Reality Check is where I share those stories. Studio of One is where I show how I make them,
+            from field shooting to editing and 3D. I also run <a href="https://kxros.io/">KXROS ↗</a>,
+            where I work on brand strategy.
+          </p>
+          <div class="actions">
+            <a class="pill primary" href="https://www.youtube.com/@chasepremone"
+              >YouTube<i data-i="external"></i></a
+            ><a class="pill outline" href="https://chasepremone.substack.com/"
+              >Substack<i data-i="external"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="head">
+        <div>
+          <div class="eyebrow">The Dispatch</div>
+          <h2>Get field notes<span>.</span></h2>
+        </div>
+        <a class="pill primary" href="https://chasepremone.substack.com/subscribe"
+          >Subscribe on Substack<i data-i="external"></i
+        ></a>
+      </div>
+      <div class="foot">
+        <a class="brand" href="#home"><img src="assets/mark.svg" alt="" />REALITY CHECK</a
+        ><a href="https://kxros.io/realitycheck/">Original site ↗</a
+        ><a href="https://kxros.io/realitycheck2/">V2 ↗</a><button data-credit>Credits</button
+        ><a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialogtitle">
+      <button class="icon circle close" aria-label="Close"><i data-i="close"></i></button>
+      <div id="inside"></div>
+    </dialog>
+  </body>
+</html>
